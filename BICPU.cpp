@@ -2,45 +2,32 @@
 #include "Operands.hpp"
 #include "Processor.hpp"
 #include <cassert>
+#include <iostream>
 
-dataT& RegOp::operator*() {
-    assert(dest < reg_size);
-    return proc.write_reg(dest);
-}
-
-dataT RegOp::operator*() const {
-    assert(dest < reg_size);
-    return proc.read_reg(dest);
-}
-
-dataT& MemOp::operator*() {
-    assert(dest < mem_size);
-    return proc.write_mem(dest);
-}
-
-dataT MemOp::operator*() const {
-    assert(dest < mem_size);
-    return proc.read_mem(dest);
-}
-
-void mov::move(RegOp &dest, dataT data) {
-    *dest = data;
-}
-
-void mov::move(RegOp &dest, const DestOp &src) {
-    *dest = *src;
-}
-
-void mov::move(MemOp &dest, const RegOp &src) {
-    *dest = *src;
-}
 
 void Processor::run() {
-    while(!exit_code) {
-        instructionPtr->execute();
+    while(exit_code == 0) {
+        (*instructionPtr)->execute(*this);
+        instructionPtr++;
     }
 }
 
-void mov::execute() {
-    std::visit(*this, op1, op2);
+void mov::execute(Processor &proc) {
+    dataT val = proc.get(src);
+    proc.write(dest, val);
+    std::cout << "written" << val << "\n";
 }
+
+void add::execute(Processor &proc) {
+    dataT val1 = proc.get(dest);
+    dataT val2 = proc.get(addend);
+    dataT result = val1 + val2;
+    proc.write(dest, result);
+}
+
+void hlt::execute(Processor &proc) {
+    proc.halt();
+}
+
+
+
