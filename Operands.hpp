@@ -17,16 +17,9 @@ constexpr ptrT mem_size = 128;
 struct OpT {
 public: 
     virtual ~OpT() = default;
-    // virtual dataT& operator*();
-    // virtual dataT operator*() const;
 
-    // virtual dataT read(); //should be const
-
-    // virtual void write(dataT data); //should be const 
-
-    virtual ptrT get() const {
-        return dest;
-    }
+    virtual dataT get(Processor& proc) const = 0;
+    virtual void write(Processor& proc, dataT val) const = 0;
 
 protected:
     const ptrT dest;
@@ -40,43 +33,37 @@ public:
         assert(dest < reg_size);
     }
 
-    // dataT read() const override;
-    // void write(dataT data) override;
+    dataT get(Processor& proc) const override;
+    void write(Processor& proc, dataT val) const override;
+
+private:
+    dataT& get_ref(Processor& proc) const;
 };
 
 class MemOp : public OpT {
 public:
-    explicit MemOp();
-
     MemOp(ptrT dest) : OpT(dest) {
         assert(dest < mem_size);
     }
-    // dataT read() const override;
-    // void write(dataT data) override;
+
+    dataT get(Processor& proc) const override;
+    void write(Processor& proc, dataT val) const override;
+
+private:
+    dataT& get_ref(Processor& proc) const;
 };
 
 class ConstOp : public OpT {
 private:
     const dataT data;
 
-    // dataT read() override {
-    //     return data;
-    // }
-
-    // void write(dataT data) override {
-    //     std::string msg = "Cant write to a constant";
-    //     throw std::invalid_argument(msg);
-    // }
-
-
 public:
     explicit ConstOp();
 
-    dataT get_data() {
-        return data;
-    }
-
     ConstOp(dataT data) : data(data), OpT(-1) {}
+
+    dataT get(Processor& proc) const override;
+    void write(Processor& proc, dataT val) const override;
 };
 
 #endif

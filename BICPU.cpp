@@ -2,7 +2,6 @@
 #include "Operands.hpp"
 #include "Processor.hpp"
 #include <cassert>
-#include <iostream>
 
 
 void Processor::run() {
@@ -15,7 +14,6 @@ void Processor::run() {
 void mov::execute(Processor &proc) {
     dataT val = proc.get(src);
     proc.write(dest, val);
-    std::cout << "written" << val << "\n";
 }
 
 void add::execute(Processor &proc) {
@@ -27,6 +25,39 @@ void add::execute(Processor &proc) {
 
 void hlt::execute(Processor &proc) {
     proc.halt();
+}
+
+dataT& RegOp::get_ref(Processor &proc) const {
+    return proc.reg[dest];
+}
+
+dataT& MemOp::get_ref(Processor &proc) const {
+    return  proc.mem[dest];
+}
+
+dataT RegOp::get(Processor &proc) const {
+    return get_ref(proc);
+}
+
+dataT MemOp::get(Processor &proc) const {
+    return get_ref(proc);
+}
+
+dataT ConstOp::get(Processor &proc) const {
+    return data;
+}
+
+void RegOp::write(Processor &proc, dataT val) const {
+    get_ref(proc) = val;
+}
+
+void MemOp::write(Processor &proc, dataT val) const {
+    get_ref(proc) = val;
+}
+
+void ConstOp::write(Processor &proc, dataT val) const {
+    std::string msg = "cannot write to const";
+    throw std::invalid_argument(msg);
 }
 
 
