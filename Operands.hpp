@@ -18,39 +18,41 @@ struct OpT {
 public: 
     virtual ~OpT() = default;
 
-    virtual dataT get(Processor& proc) const = 0;
-    virtual void write(Processor& proc, dataT val) const = 0;
+    virtual dataT _get(Processor& proc) const = 0;
+    virtual void _write(Processor& proc, dataT val) const = 0;
 
 protected:
-    const ptrT dest;
 
-    OpT(ptrT dest) : dest(dest) {}
 };
 
 class RegOp : public OpT {
 public:
-    RegOp(ptrT dest) : OpT(dest) {
+    RegOp(ptrT dest) : dest(dest) {
         assert(dest < reg_size);
     }
 
-    dataT get(Processor& proc) const override;
-    void write(Processor& proc, dataT val) const override;
+    dataT _get(Processor& proc) const override;
+    void _write(Processor& proc, dataT val) const override;
 
 private:
-    dataT& get_ref(Processor& proc) const;
+    inline dataT& _get_ref(Processor& proc) const;
+
+    const ptrT dest;
 };
 
 class MemOp : public OpT {
 public:
-    MemOp(ptrT dest) : OpT(dest) {
+    MemOp(ptrT dest) : dest(dest) {
         assert(dest < mem_size);
     }
 
-    dataT get(Processor& proc) const override;
-    void write(Processor& proc, dataT val) const override;
+    dataT _get(Processor& proc) const override;
+    void _write(Processor& proc, dataT val) const override;
 
 private:
-    dataT& get_ref(Processor& proc) const;
+    dataT& _get_ref(Processor& proc) const;
+
+    const ptrT dest;
 };
 
 class ConstOp : public OpT {
@@ -60,10 +62,10 @@ private:
 public:
     explicit ConstOp();
 
-    ConstOp(dataT data) : data(data), OpT(-1) {}
+    ConstOp(dataT data) : data(data) {}
 
-    dataT get(Processor& proc) const override;
-    void write(Processor& proc, dataT val) const override;
+    dataT _get(Processor& proc) const override;
+    void _write(Processor& proc, dataT val) const override;
 };
 
 #endif

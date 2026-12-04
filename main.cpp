@@ -2,6 +2,7 @@
 #include "Operands.hpp"
 #include "Processor.hpp"
 #include <cassert>
+#include <string>
 
 int main() {
     RegOp mon(1);
@@ -20,6 +21,12 @@ int main() {
     Command* instruction_line[] = {&cmd1, &cmd2, &cmd3, &cmd4, &cmd5, &cmd6, &cmd7, &cmd8};
     Processor proc(instruction_line);
     proc.run();
-    proc.print();
+    
+    std::string expected = "0 8 2 4 2 0 0 0 0 0 0 0 0 0 0 0 ";
+    std::string result = proc.print();
+    assert(result == expected);
+
+    std::cout << "all right\n";
+
     return 0;
 }

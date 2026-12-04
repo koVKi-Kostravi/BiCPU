@@ -1,4 +1,5 @@
 #include "Operands.hpp"
+#include <cassert>
 
 #ifndef COMMANDS_H
 #define COMMANDS_H
@@ -20,7 +21,13 @@ private:
     void execute(Processor& proc) override;
 
 public:
-    mov(OpT& dest, OpT& src) : dest(dest), src(src) {};
+    mov(OpT& dest, OpT& src) : dest(dest), src(src) {
+        // just an "architecture" limitation
+        assert( // cant write from memory to memory
+            dynamic_cast<MemOp*>(&src) == nullptr // falis if src is MemOp 
+            && dynamic_cast<MemOp*>(&dest) == nullptr // and dest is MemOp
+        ); 
+    };
 };
 
 class add : public Command {

@@ -2,6 +2,8 @@
 #include <array>
 #include <cassert>
 #include <iostream>
+#include <sstream>
+#include <string>
 
 #ifndef PROCESSOR_H
 #define PROCESSOR_H
@@ -20,31 +22,41 @@ public:
 
     Processor(Command** instruction_line_start) : instructionPtr(instruction_line_start) {}
 
-    void print() {
+    std::string print() {
+        std::string result = "";
+        std::ostringstream oss;
         for (const auto& elem : reg) {
-            std::cout << elem << " ";
+            oss << elem << " ";
         }
 
-        std::cout << "\n";
+        result += oss.str();
+
+        return result;
     }
 
     void run();
 
     dataT get(OpT& dest) {
-        return dest.get(*this);
+        return dest._get(*this);
     }
 
     void write(OpT& dest, dataT val) {
-        dest.write(*this, val);
+        dest._write(*this, val);
     }
 
     void halt() {
         exit_code = 1;
     }
 
+    dataT& get_reg(ptrT id) {
+        assert(id < reg_size);
+        return reg[id];
+    }
 
-
-
+    dataT& get_mem(ptrT id) {
+        assert(id < mem_size);
+        return mem[id];
+    }
 
 };
 
