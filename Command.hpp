@@ -1,5 +1,6 @@
 #include "Operands.hpp"
 #include <cassert>
+// #include <iostream>
 
 #ifndef COMMANDS_H
 #define COMMANDS_H
@@ -8,43 +9,57 @@ class Processor;
 
 class Command {
 public:
-    virtual void execute(Processor& proc) = 0;
+    virtual void execute(Processor& proc) const = 0;
 
     virtual ~Command() = default;
+
+    // virtual void print() = 0;
 };
 
 class mov : public Command {
 private:
-    OpT& dest;
-    OpT& src;
+    const OpT& dest;
+    const OpT& src;
 
-    void execute(Processor& proc) override;
+    void execute(Processor& proc) const override;
 
 public:
-    mov(OpT& dest, OpT& src) : dest(dest), src(src) {
+    mov(const OpT& dest, const OpT& src) : dest(dest), src(src) {
         // just an "architecture" limitation
         assert( // cant write from memory to memory
-            dynamic_cast<MemOp*>(&src) == nullptr // falis if src is MemOp 
-            && dynamic_cast<MemOp*>(&dest) == nullptr // and dest is MemOp
+            dynamic_cast<const MemOp*>(&src) == nullptr // falis if src is MemOp 
+            && dynamic_cast<const MemOp*>(&dest) == nullptr // and dest is MemOp
         ); 
     };
+
+    // void print() override {
+    //     std::cout << "this is move\n";
+    // }
 };
 
 class add : public Command {
-    OpT& dest;
-    OpT& addend;
+    const RegOp& dest;
+    const OpT& addend;
 
-    void execute(Processor& proc) override;
+    void execute(Processor& proc) const override;
 
 public:
-    add(OpT& dest, OpT& addend) : dest(dest), addend(addend) {};
+    add(const RegOp& dest, const OpT& addend) : dest(dest), addend(addend) {};
+
+    // void print() override {
+    //     std::cout << "this is an add\n";
+    // }
 };
 
 class hlt : public Command {
-    void execute(Processor& proc) override;
+    void execute(Processor& proc) const override;
 
 public:
     hlt() = default;
+
+    // void print() override {
+    //     std::cout << "this is a halt\n";
+    // }
 };
 
 #endif

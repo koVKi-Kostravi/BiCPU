@@ -1,7 +1,5 @@
-#include "Command.hpp"
 #include "Operands.hpp"
 #include "Processor.hpp"
-#include <cassert>
 
 dataT& RegOp::_get_ref(Processor &proc) const {
     return proc.get_reg(dest);
@@ -35,3 +33,4 @@ void ConstOp::_write(Processor &proc, dataT val) const {
     std::string msg = "cannot write to const";
     throw std::invalid_argument(msg);
 }
+

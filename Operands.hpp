@@ -10,9 +10,9 @@ class Processor;
 using dataT = int;
 using ptrT = std::size_t;
 
-constexpr ptrT reg_size = 16;
+constexpr ptrT reg_size = 4;
 constexpr ptrT vars_size = 16;
-constexpr ptrT mem_size = 128;
+constexpr ptrT mem_size = 16;
 
 struct OpT {
 public: 
@@ -67,5 +67,26 @@ public:
     dataT _get(Processor& proc) const override;
     void _write(Processor& proc, dataT val) const override;
 };
+
+const RegOp r0(0);
+const RegOp r1(1);
+const RegOp r2(2);
+const RegOp r3(3);
+const MemOp m0(0);
+const MemOp m1(1);
+const MemOp m2(2);
+const MemOp m3(3);
+const MemOp m4(4);
+const MemOp m5(5);
+const MemOp m6(6);
+const MemOp m7(7);
+const MemOp m8(8);
+const MemOp m9(9);
+const MemOp m10(10);
+const MemOp m11(11);
+const MemOp m12(12);
+const MemOp m13(13);
+const MemOp m14(14);
+const MemOp m15(15);
 
 #endif

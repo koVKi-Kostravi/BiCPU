@@ -1,7 +1,8 @@
 #include "Operands.hpp"
+#include "InstructionLine.hpp"
 #include <array>
 #include <cassert>
-#include <iostream>
+#include <cstddef>
 #include <sstream>
 #include <string>
 
@@ -11,16 +12,15 @@
 class Command;
 
 class Processor {
-public: //TODO private:
+private: 
     std::array<dataT, reg_size> reg = {};
     //std::array<ptrT, vars_size> vars;
     std::array<dataT, mem_size> mem = {};
-    Command** instructionPtr;
+    InstructionLine& instrucionLine;
     bool exit_code = 0;
 
 public:
-
-    Processor(Command** instruction_line_start) : instructionPtr(instruction_line_start) {}
+    Processor(InstructionLine& instructionLine) : instrucionLine(instructionLine) {}
 
     std::string print() {
         std::string result = "";
@@ -36,11 +36,11 @@ public:
 
     void run();
 
-    dataT get(OpT& dest) {
+    dataT get(const OpT& dest) {
         return dest._get(*this);
     }
 
-    void write(OpT& dest, dataT val) {
+    void write(const OpT& dest, dataT val) {
         dest._write(*this, val);
     }
 
@@ -56,6 +56,10 @@ public:
     dataT& get_mem(ptrT id) {
         assert(id < mem_size);
         return mem[id];
+    }
+
+    void jump(std::size_t amount) {
+        instrucionLine.jump(amount);
     }
 
 };

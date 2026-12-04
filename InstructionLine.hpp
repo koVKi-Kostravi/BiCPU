@@ -1,0 +1,77 @@
+#include "Command.hpp"
+#include "Operands.hpp"
+#include <cstddef>
+#include <vector>
+#include <memory>
+
+#ifndef INSTRUCTIONLINE_H
+#define INSTRUCTIONLINE_H
+
+class InstructionLine {
+private:
+    std::vector<std::unique_ptr<Command>> line = {};
+    std::vector<std::unique_ptr<ConstOp>> created_constants = {};
+    std::size_t position = 0;
+
+    ConstOp& create_const(dataT data) {
+        std::unique_ptr<ConstOp> cnst = std::make_unique<ConstOp>(data);
+        created_constants.push_back(std::move(cnst));
+        
+        return *created_constants.back();
+    }
+
+public:
+    Command& get_current() const {
+        // (*line.at(position)).print();
+        // std::cout << "got at" << position << "\n";
+        return *line.at(position);
+    }
+
+    InstructionLine& mov(const OpT& dest, const OpT& src) {
+        std::unique_ptr<Command> move = std::make_unique<class mov>(dest, src);
+        line.push_back(std::move(move));
+
+        // std::cout << "adding a mov\n";
+        return *this;
+    }
+
+    InstructionLine& mov(const OpT& dest, dataT data) {
+        ConstOp& cnst = create_const(data);
+        return mov(dest, cnst);
+    }
+
+    InstructionLine& add(const RegOp& dest, const OpT& addend) {
+        std::unique_ptr<Command> add = std::make_unique<class add>(dest, addend);
+        line.push_back(std::move(add));
+
+        // std::cout << "adding an add\n";
+        return *this;
+    }
+
+    InstructionLine& add(const RegOp& dest, dataT data) {
+        ConstOp& cnst = create_const(data);
+        return add(dest, cnst);
+    }
+
+    InstructionLine& hlt() {
+        std::unique_ptr<Command> halt = std::make_unique<class hlt>();
+        line.push_back(std::move(halt));
+
+        // std::cout << "adding a halt\n";
+        return *this;
+    }
+
+    // void print() {
+    //     for (std::size_t i = 0; i < line.size(); ++i) {
+    //         (*line[i]).print(); 
+    //         std::cout << "at" << i << "\n";
+    //     }
+    // }
+
+    void jump(std::size_t amount) {
+        position += amount;
+    }
+
+};
+
+#endif 
