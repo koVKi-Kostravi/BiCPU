@@ -29,7 +29,7 @@ public:
         assert( // cant write from memory to memory
             dynamic_cast<const MemOp*>(&src) == nullptr // falis if src is MemOp 
             && dynamic_cast<const MemOp*>(&dest) == nullptr // and dest is MemOp
-        ); 
+        ); //TODO: change to static_assert-style check
     };
 
     // void print() override {

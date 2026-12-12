@@ -1,1 +1,10 @@
-tmp
+# Build output
+/build/
+/tmp
+
+# Editor / OS noise (optional but handy)
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/

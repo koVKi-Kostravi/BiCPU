@@ -1,5 +1,5 @@
 #include "Operands.hpp"
-#include "InstructionLine.hpp"
+#include "InstructionSequence.hpp"
 #include <array>
 #include <cassert>
 #include <cstddef>
@@ -16,37 +16,16 @@ private:
     std::array<dataT, reg_size> reg = {};
     //std::array<ptrT, vars_size> vars;
     std::array<dataT, mem_size> mem = {};
-    InstructionLine& instrucionLine;
+    InstructionSequence& sequence;
     bool exit_code = 0;
 
-public:
-    Processor(InstructionLine& instructionLine) : instrucionLine(instructionLine) {}
-
-    std::string print() {
-        std::string result = "";
-        std::ostringstream oss;
-        for (const auto& elem : reg) {
-            oss << elem << " ";
-        }
-
-        result += oss.str();
-
-        return result;
+    bool is_in_bounds() {
+        return sequence.is_in_bounds();
     }
 
-    void run();
-
-    dataT get(const OpT& dest) {
-        return dest._get(*this);
-    }
-
-    void write(const OpT& dest, dataT val) {
-        dest._write(*this, val);
-    }
-
-    void halt() {
-        exit_code = 1;
-    }
+protected:
+    friend class RegOp;
+    friend class MemOp;
 
     dataT& get_reg(ptrT id) {
         assert(id < reg_size);
@@ -58,8 +37,36 @@ public:
         return mem[id];
     }
 
+    
+
+public:
+    Processor(InstructionSequence& instructionLine) : sequence(instructionLine) {}
+
+    std::string print() {
+        std::ostringstream oss;
+        for (const auto& elem : reg) {
+            oss << elem << " ";
+        }
+
+        return oss.str();
+    }
+
+    void run();
+
+    dataT get(const OpT& src) {
+        return src._get(*this);
+    }
+
+    void write(const OpT& dest, dataT val) {
+        dest._write(*this, val);
+    }
+
+    void halt() {
+        exit_code = 1;
+    }
+
     void jump(std::size_t amount) {
-        instrucionLine.jump(amount);
+        sequence.jump(amount);
     }
 
 };

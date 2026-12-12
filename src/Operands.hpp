@@ -1,0 +1,88 @@
+#include <cstddef>
+#include <cassert>
+
+
+#ifndef OPERANDS_H
+#define OPERANDS_H
+
+class Processor;
+
+using dataT = int;
+using ptrT = std::size_t;
+
+constexpr ptrT reg_size = 4;
+constexpr ptrT vars_size = 16;
+constexpr ptrT mem_size = 16;
+
+struct OpT {
+public: 
+    virtual ~OpT() = default;
+
+    virtual dataT _get(Processor& proc) const = 0;
+    virtual void _write(Processor& proc, dataT val) const = 0;
+};
+
+class RegOp : public OpT {
+private:
+    const ptrT dest;
+
+protected:
+    dataT& _getRef(Processor& proc) const;
+    dataT _get(Processor& proc) const override;
+    void _write(Processor& proc, dataT val) const override;
+
+public:
+    RegOp(ptrT dest) : dest(dest) {
+        assert(dest < reg_size);
+    }
+};
+
+class MemOp : public OpT {
+private:
+    const ptrT dest;
+
+protected:
+    dataT _get(Processor& proc) const override;
+    void _write(Processor& proc, dataT val) const override;
+    dataT& _get_ref(Processor& proc) const;
+
+public:
+    MemOp(ptrT dest) : dest(dest) {
+        assert(dest < mem_size);
+    }
+};
+
+class ConstOp : public OpT {
+private:
+    const dataT data;
+
+protected:
+    dataT _get(Processor&) const override;
+    void _write(Processor& proc, dataT val) const override;
+
+public:
+    ConstOp(dataT data) : data(data) {}
+};
+
+inline const RegOp r0(0);
+inline const RegOp r1(1);
+inline const RegOp r2(2);
+inline const RegOp r3(3);
+inline const MemOp m0(0);
+inline const MemOp m1(1);
+inline const MemOp m2(2);
+inline const MemOp m3(3);
+inline const MemOp m4(4);
+inline const MemOp m5(5);
+inline const MemOp m6(6);
+inline const MemOp m7(7);
+inline const MemOp m8(8);
+inline const MemOp m9(9);
+inline const MemOp m10(10);
+inline const MemOp m11(11);
+inline const MemOp m12(12);
+inline const MemOp m13(13);
+inline const MemOp m14(14);
+inline const MemOp m15(15);
+
+#endif

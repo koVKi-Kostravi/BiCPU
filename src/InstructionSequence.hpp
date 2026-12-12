@@ -7,9 +7,9 @@
 #ifndef INSTRUCTIONLINE_H
 #define INSTRUCTIONLINE_H
 
-class InstructionLine {
+class InstructionSequence {
 private:
-    std::vector<std::unique_ptr<Command>> line = {};
+    std::vector<std::unique_ptr<Command>> sequence = {};
     std::vector<std::unique_ptr<ConstOp>> created_constants = {};
     std::size_t position = 0;
 
@@ -20,42 +20,49 @@ private:
         return *created_constants.back();
     }
 
+protected:
+    friend class Processor;
+
+    bool is_in_bounds() const {
+        return position < sequence.size();
+    }
+
 public:
     Command& get_current() const {
         // (*line.at(position)).print();
         // std::cout << "got at" << position << "\n";
-        return *line.at(position);
+        return *sequence.at(position);
     }
 
-    InstructionLine& mov(const OpT& dest, const OpT& src) {
+    InstructionSequence& mov(const OpT& dest, const OpT& src) {
         std::unique_ptr<Command> move = std::make_unique<class mov>(dest, src);
-        line.push_back(std::move(move));
+        sequence.push_back(std::move(move));
 
         // std::cout << "adding a mov\n";
         return *this;
     }
 
-    InstructionLine& mov(const OpT& dest, dataT data) {
+    InstructionSequence& mov(const OpT& dest, dataT data) {
         ConstOp& cnst = create_const(data);
         return mov(dest, cnst);
     }
 
-    InstructionLine& add(const RegOp& dest, const OpT& addend) {
+    InstructionSequence& add(const RegOp& dest, const OpT& addend) {
         std::unique_ptr<Command> add = std::make_unique<class add>(dest, addend);
-        line.push_back(std::move(add));
+        sequence.push_back(std::move(add));
 
         // std::cout << "adding an add\n";
         return *this;
     }
 
-    InstructionLine& add(const RegOp& dest, dataT data) {
+    InstructionSequence& add(const RegOp& dest, dataT data) {
         ConstOp& cnst = create_const(data);
         return add(dest, cnst);
     }
 
-    InstructionLine& hlt() {
+    InstructionSequence& hlt() {
         std::unique_ptr<Command> halt = std::make_unique<class hlt>();
-        line.push_back(std::move(halt));
+        sequence.push_back(std::move(halt));
 
         // std::cout << "adding a halt\n";
         return *this;
