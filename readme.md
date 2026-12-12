@@ -2,16 +2,6 @@
 
 A small, toy CPU emulator written in modern C++ (C++17). It models a minimal processor with registers and memory, an instruction sequence built via a fluent/chainable API.
 
-## Project layout
-
-| File | Purpose |
-|------|---------|
-| `BICPU.cpp` | Entry point / demo program. |
-| `Command.hpp` / `Command.cpp` | Instruction classes (`mov`, `add`, `hlt`) and the `Command` interface. |
-| `Operands.hpp` / `Operands.cpp` | Operand hierarchy: `OpT`, `RegOp`, `MemOp`, `ConstOp`, and predefined register/memory handles. |
-| `InstructionSequence.hpp` | Program container, builder methods, and program counter. |
-| `Processor.hpp` / `Processor.cpp` | CPU state (registers/memory), execution loop, and operand access helpers. |
-
 ## Building
 
 The project is built with a `Makefile` (requires a C++17-capable compiler).
