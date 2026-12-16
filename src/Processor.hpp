@@ -25,7 +25,16 @@ private:
     bool exit_code = 0;
     bool if_flag = 0;
 
-protected:
+    //helpers:
+    bool is_in_bounds() {
+        return position < sequence.size();
+    }
+
+    Command& current_command() {
+        return *sequence.at(position);
+    }
+
+    //used for RegOp and MemOp data management
     friend class RegOp;
     friend class MemOp;
 
@@ -37,14 +46,11 @@ protected:
     dataT& get_mem(ptrT id) {
         assert(id < mem_size);
         return mem[id];
-    }
+    }  
 
-    
-
-public:
-    Processor(ProgramBuilder& built_program);
-
-    void run();
+    //used for mov and add data access
+    friend class mov;
+    friend class add;
 
     dataT get(const OpT& src) {
         return src._get(*this);
@@ -54,6 +60,8 @@ public:
         dest._write(*this, val);
     }
 
+    friend class hlt;
+
     void halt() {
         exit_code = 1;
     }
@@ -62,9 +70,8 @@ public:
         position += amount;
     }
 
-    void print() {
-        log.print();
-    }
+    //helpers for hook
+    friend class ProcessorHook;
 
     std::string reg_to_string() {
         std::string str_reg;
@@ -96,15 +103,14 @@ public:
         return str_mem;
     }
 
-private:
-    bool is_in_bounds() {
-        return position < sequence.size();
-    }
+public:
+    Processor(ProgramBuilder& built_program);
 
-    Command& current_command() {
-        return *sequence.at(position);
-    }
+    void run();
 
+    void print() {
+        log.print();
+    }
 };
 
 #endif

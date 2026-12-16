@@ -6,6 +6,7 @@
 
 class Processor;
 
+//the only things that can affect processor, the program is an array of Command
 class Command {
 public:
     virtual void execute(Processor& proc) const = 0;
@@ -14,6 +15,7 @@ public:
     virtual std::string to_string() const = 0;
 };
 
+//move dest into src
 class mov : public Command {
 private:
     const OpT& dest;
@@ -27,6 +29,7 @@ public:
     std::string to_string() const override;
 };
 
+//add addend to dest, leave in dest
 class add : public Command {
 private:
     const RegOp& dest;
@@ -41,6 +44,7 @@ public:
     std::string to_string() const override;
 };
 
+//halt the processor --- program finishes here
 class hlt : public Command {
     void execute(Processor& proc) const override;
 

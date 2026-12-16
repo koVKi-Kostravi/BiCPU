@@ -15,14 +15,22 @@ constexpr ptrT reg_size = 4;
 constexpr ptrT vars_size = 16;
 constexpr ptrT mem_size = 16;
 
+//for checking which OpT is passed using OpTypes which()
 enum class OpTypes {
     reg,
     mem,
     cnst
 };
 
+/*used as only operand in Processor actions(Command) 
+comes in three flavors: 
+    Reg --- for accessing register
+    Mem --- for accessing memory
+    Const --- for passing constants into program
+*/
 struct OpT {
 private:
+    //used for Processor::get(...) and Processor::write(...)
     friend class Processor;
     virtual dataT _get(Processor& proc) const = 0;
     virtual void _write(Processor& proc, dataT val) const = 0;
@@ -33,6 +41,7 @@ private:
 public: 
     virtual ~OpT() = default;
 
+    //used for hook
     virtual std::string to_string() const = 0;
 };
 
@@ -43,9 +52,7 @@ private:
     dataT& _getRef(Processor& proc) const;
     dataT _get(Processor& proc) const override;
     void _write(Processor& proc, dataT val) const override;
-    OpTypes which() const override {
-        return OpTypes::reg;
-    }
+    OpTypes which() const override { return OpTypes::reg; }
 
 public:
     RegOp(ptrT dest) : dest(dest) {
@@ -65,9 +72,7 @@ private:
     dataT _get(Processor& proc) const override;
     void _write(Processor& proc, dataT val) const override;
     dataT& _get_ref(Processor& proc) const;
-        OpTypes which() const override {
-        return OpTypes::mem;
-    }
+    OpTypes which() const override { return OpTypes::mem; }
 
 public:
     MemOp(ptrT dest) : dest(dest) {
@@ -85,9 +90,7 @@ private:
 
     dataT _get(Processor&) const override;
     void _write(Processor& proc, dataT val) const override;
-        OpTypes which() const override {
-        return OpTypes::cnst;
-    }
+    OpTypes which() const override { return OpTypes::cnst; }
 
 public:
     ConstOp(dataT data) : data(data) {}
@@ -97,6 +100,7 @@ public:
     }
 };
 
+//defining OpT for all the registers and memory so you dont have to do it every time you want to access some register or memory
 inline const RegOp r0(0);
 inline const RegOp r1(1);
 inline const RegOp r2(2);

@@ -7,6 +7,7 @@
 
 class Command;
 
+//Builds the array of Command (the program for Processor), also owns the constants
 class ProgramBuilder {
 private:
     friend class Processor;
