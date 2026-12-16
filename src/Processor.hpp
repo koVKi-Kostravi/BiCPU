@@ -1,27 +1,24 @@
 #include "Operands.hpp"
 #include "InstructionSequence.hpp"
+#include "ProcessorHook.hpp"
 #include <array>
 #include <cassert>
 #include <cstddef>
-#include <sstream>
 #include <string>
 
 #ifndef PROCESSOR_H
 #define PROCESSOR_H
 
 class Command;
+class ProcessorHook;
 
 class Processor {
 private: 
     std::array<dataT, reg_size> reg = {};
-    //std::array<ptrT, vars_size> vars;
     std::array<dataT, mem_size> mem = {};
+    ProcessorHook log;
     InstructionSequence& sequence;
     bool exit_code = 0;
-
-    bool is_in_bounds() {
-        return sequence.is_in_bounds();
-    }
 
 protected:
     friend class RegOp;
@@ -42,15 +39,6 @@ protected:
 public:
     Processor(InstructionSequence& instructionLine) : sequence(instructionLine) {}
 
-    std::string print() {
-        std::ostringstream oss;
-        for (const auto& elem : reg) {
-            oss << elem << " ";
-        }
-
-        return oss.str();
-    }
-
     void run();
 
     dataT get(const OpT& src) {
@@ -67,6 +55,49 @@ public:
 
     void jump(std::size_t amount) {
         sequence.jump(amount);
+    }
+
+    void print() {
+        log.print();
+    }
+
+    std::string reg_to_string() {
+        std::string str_reg;
+
+        str_reg += "reg[";
+
+        for (const auto& elem : reg) {
+            str_reg += std::to_string(elem) += " ";
+        }
+
+        str_reg.pop_back();
+        str_reg += "]";
+
+        return str_reg;
+    }
+
+    std::string mem_to_string() {
+        std::string str_mem;
+
+        str_mem += "mem[";
+
+        for (const auto& elem : mem) {
+            str_mem += std::to_string(elem) += " ";
+        }
+
+        str_mem.pop_back();
+        str_mem += "]";
+        
+        return str_mem;
+    }
+
+private:
+    bool is_in_bounds() {
+        return sequence.is_in_bounds();
+    }
+
+    Command& current_command() {
+        return sequence.get_current();
     }
 
 };

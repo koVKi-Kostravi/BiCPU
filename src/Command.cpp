@@ -1,7 +1,7 @@
 #include "Command.hpp"
 #include "Processor.hpp"
 #include <cassert>
-#include <iostream>
+#include <string>
 
 
 mov::mov(const OpT& dest, const OpT& src) : dest(dest), src(src) {
@@ -13,8 +13,6 @@ void mov::execute(Processor &proc) const {
     dataT val = proc.get(src);
     proc.write(dest, val);
     proc.jump(1);
-
-    std::cout << "in a move\n";
 }
 
 void add::execute(Processor &proc) const {
@@ -23,12 +21,20 @@ void add::execute(Processor &proc) const {
     dataT result = val1 + val2;
     proc.write(dest, result);
     proc.jump(1);
-
-    std::cout << "in an add\n";
 }
 
 void hlt::execute(Processor &proc) const {
     proc.halt();
+}
 
-    std::cout << "in a halt\n";
+std::string mov::to_string() const {
+    return "mov: " + dest.to_string() + " <- " + src.to_string();
+}
+
+std::string add::to_string() const {
+    return "mov: " + dest.to_string() + " <- " + dest.to_string() + " + " + addend.to_string();
+}
+
+std::string hlt::to_string() const {
+    return "hlt:";
 }

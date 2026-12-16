@@ -4,8 +4,6 @@
 #include "InstructionSequence.hpp"
 #include <cassert>
 // #include <string>
-#include <iostream>
-
 
 int main() {
     InstructionSequence program;
@@ -21,7 +19,7 @@ int main() {
     
     Processor proc(program);
     proc.run();
-    std::cout << proc.print() << "\n";
+    proc.print();
 
     return 0;
 }

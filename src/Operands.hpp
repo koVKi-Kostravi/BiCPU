@@ -1,5 +1,6 @@
 #include <cstddef>
 #include <cassert>
+#include <string>
 
 
 #ifndef OPERANDS_H
@@ -31,6 +32,8 @@ private:
  
 public: 
     virtual ~OpT() = default;
+
+    virtual std::string to_string() const = 0;
 };
 
 class RegOp : public OpT {
@@ -48,6 +51,11 @@ public:
     RegOp(ptrT dest) : dest(dest) {
         assert(dest < reg_size);
     }
+
+    std::string to_string() const override {
+        return "r" + std::to_string(dest);
+    }
+
 };
 
 class MemOp : public OpT {
@@ -65,6 +73,10 @@ public:
     MemOp(ptrT dest) : dest(dest) {
         assert(dest < mem_size);
     }
+
+    std::string to_string() const override {
+        return "m" + std::to_string(dest);
+    }
 };
 
 class ConstOp : public OpT {
@@ -79,6 +91,10 @@ private:
 
 public:
     ConstOp(dataT data) : data(data) {}
+
+    std::string to_string() const override {
+        return std::to_string(data);
+    }
 };
 
 inline const RegOp r0(0);

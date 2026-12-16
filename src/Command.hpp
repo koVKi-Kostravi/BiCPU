@@ -1,6 +1,5 @@
 #include "Operands.hpp"
-#include <cassert>
-// #include <iostream>
+#include <string>
 
 #ifndef COMMANDS_H
 #define COMMANDS_H
@@ -12,6 +11,7 @@ public:
     virtual void execute(Processor& proc) const = 0;
 
     virtual ~Command() = default;
+    virtual std::string to_string() const = 0;
 };
 
 class mov : public Command {
@@ -23,16 +23,22 @@ private:
 
 public:
     mov(const OpT& dest, const OpT& src);
+
+    std::string to_string() const override;
 };
 
 class add : public Command {
+private:
     const RegOp& dest;
     const OpT& addend;
 
     void execute(Processor& proc) const override;
 
 public:
-    add(const RegOp& dest, const OpT& addend) : dest(dest), addend(addend) {};
+    add(const RegOp& dest, const ConstOp& addend) : dest(dest), addend(addend) {};
+    add(const RegOp& dest, const RegOp& addend) : dest(dest), addend(addend) {};
+
+    std::string to_string() const override;
 };
 
 class hlt : public Command {
@@ -40,6 +46,8 @@ class hlt : public Command {
 
 public:
     hlt() = default;
+
+    std::string to_string() const override;
 };
 
 #endif
