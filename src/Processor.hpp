@@ -1,5 +1,5 @@
 #include "Operands.hpp"
-#include "InstructionSequence.hpp"
+#include "ProgramBuilder.hpp"
 #include "ProcessorHook.hpp"
 #include <array>
 #include <cassert>
@@ -16,9 +16,14 @@ class Processor {
 private: 
     std::array<dataT, reg_size> reg = {};
     std::array<dataT, mem_size> mem = {};
+
     ProcessorHook log;
-    InstructionSequence& sequence;
+
+    std::vector<std::unique_ptr<Command>> sequence;
+    std::size_t position = 0;
+
     bool exit_code = 0;
+    bool if_flag = 0;
 
 protected:
     friend class RegOp;
@@ -37,7 +42,7 @@ protected:
     
 
 public:
-    Processor(InstructionSequence& instructionLine) : sequence(instructionLine) {}
+    Processor(ProgramBuilder& built_program);
 
     void run();
 
@@ -54,7 +59,7 @@ public:
     }
 
     void jump(std::size_t amount) {
-        sequence.jump(amount);
+        position += amount;
     }
 
     void print() {
@@ -93,11 +98,11 @@ public:
 
 private:
     bool is_in_bounds() {
-        return sequence.is_in_bounds();
+        return position < sequence.size();
     }
 
     Command& current_command() {
-        return sequence.get_current();
+        return *sequence.at(position);
     }
 
 };

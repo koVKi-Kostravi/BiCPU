@@ -1,5 +1,6 @@
 #include "Command.hpp"
 #include "Processor.hpp"
+#include "ProgramBuilder.hpp"
 
 void Processor::run() {
     while(exit_code == 0 && is_in_bounds()) {
@@ -10,3 +11,6 @@ void Processor::run() {
     }
 }
 
+Processor::Processor(ProgramBuilder& built_program) {
+    sequence = std::move(built_program.sequence);
+} 

@@ -1,12 +1,12 @@
 #include "Command.hpp"
 #include "Operands.hpp"
 #include "Processor.hpp"
-#include "InstructionSequence.hpp"
+#include "ProgramBuilder.hpp"
 #include <cassert>
 // #include <string>
 
 int main() {
-    InstructionSequence program;
+    ProgramBuilder program;
     program
         .mov(r0, 2)
         .mov(r1, 2)

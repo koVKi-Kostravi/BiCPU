@@ -3,13 +3,14 @@
 #include <vector>
 #include <memory>
 
-#ifndef INSTRUCTIONSEQUENCE_H
-#define INSTRUCTIONSEQUENCE_H
+#ifndef PROGRAMBUILDER_H
+#define PROGRAMBUILDER_H
 
 class Command;
 
-class InstructionSequence {
+class ProgramBuilder {
 private:
+    friend class Processor;
     std::vector<std::unique_ptr<Command>> sequence;
     std::vector<std::unique_ptr<ConstOp>> created_constants;
     std::size_t position = 0;
@@ -20,10 +21,7 @@ private:
         
         return *created_constants.back();
     }
-
-protected:
-    friend class Processor;
-
+    
     bool is_in_bounds() const {
         return position < sequence.size();
     }
@@ -33,13 +31,13 @@ public:
         return *sequence.at(position);
     }
 
-    InstructionSequence& mov(const OpT& dest, const OpT& src);
-    InstructionSequence& mov(const OpT& dest, dataT data);
+    ProgramBuilder& mov(const OpT& dest, const OpT& src);
+    ProgramBuilder& mov(const OpT& dest, dataT data);
 
-    InstructionSequence& add(const RegOp& dest, const RegOp& addend);
-    InstructionSequence& add(const RegOp& dest, dataT data);
+    ProgramBuilder& add(const RegOp& dest, const RegOp& addend);
+    ProgramBuilder& add(const RegOp& dest, dataT data);
 
-    InstructionSequence& hlt();
+    ProgramBuilder& hlt();
 
     void jump(std::size_t amount) {
         position += amount;
