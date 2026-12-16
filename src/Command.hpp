@@ -12,8 +12,6 @@ public:
     virtual void execute(Processor& proc) const = 0;
 
     virtual ~Command() = default;
-
-    // virtual void print() = 0;
 };
 
 class mov : public Command {
@@ -24,17 +22,7 @@ private:
     void execute(Processor& proc) const override;
 
 public:
-    mov(const OpT& dest, const OpT& src) : dest(dest), src(src) {
-        // just an "architecture" limitation
-        assert( // cant write from memory to memory
-            dynamic_cast<const MemOp*>(&src) == nullptr // falis if src is MemOp 
-            && dynamic_cast<const MemOp*>(&dest) == nullptr // and dest is MemOp
-        ); //TODO: change to static_assert-style check
-    };
-
-    // void print() override {
-    //     std::cout << "this is move\n";
-    // }
+    mov(const OpT& dest, const OpT& src);
 };
 
 class add : public Command {
@@ -45,10 +33,6 @@ class add : public Command {
 
 public:
     add(const RegOp& dest, const OpT& addend) : dest(dest), addend(addend) {};
-
-    // void print() override {
-    //     std::cout << "this is an add\n";
-    // }
 };
 
 class hlt : public Command {
@@ -56,10 +40,6 @@ class hlt : public Command {
 
 public:
     hlt() = default;
-
-    // void print() override {
-    //     std::cout << "this is a halt\n";
-    // }
 };
 
 #endif

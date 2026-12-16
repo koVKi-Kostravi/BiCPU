@@ -4,8 +4,8 @@
 #include <vector>
 #include <memory>
 
-#ifndef INSTRUCTIONLINE_H
-#define INSTRUCTIONLINE_H
+#ifndef INSTRUCTIONSEQUENCE_H
+#define INSTRUCTIONSEQUENCE_H
 
 class InstructionSequence {
 private:

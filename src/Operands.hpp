@@ -14,22 +14,35 @@ constexpr ptrT reg_size = 4;
 constexpr ptrT vars_size = 16;
 constexpr ptrT mem_size = 16;
 
-struct OpT {
-public: 
-    virtual ~OpT() = default;
+enum class OpTypes {
+    reg,
+    mem,
+    cnst
+};
 
+struct OpT {
+private:
+    friend class Processor;
     virtual dataT _get(Processor& proc) const = 0;
     virtual void _write(Processor& proc, dataT val) const = 0;
+
+    friend class mov;
+    virtual OpTypes which() const = 0;
+ 
+public: 
+    virtual ~OpT() = default;
 };
 
 class RegOp : public OpT {
 private:
     const ptrT dest;
 
-protected:
     dataT& _getRef(Processor& proc) const;
     dataT _get(Processor& proc) const override;
     void _write(Processor& proc, dataT val) const override;
+    OpTypes which() const override {
+        return OpTypes::reg;
+    }
 
 public:
     RegOp(ptrT dest) : dest(dest) {
@@ -41,10 +54,12 @@ class MemOp : public OpT {
 private:
     const ptrT dest;
 
-protected:
     dataT _get(Processor& proc) const override;
     void _write(Processor& proc, dataT val) const override;
     dataT& _get_ref(Processor& proc) const;
+        OpTypes which() const override {
+        return OpTypes::mem;
+    }
 
 public:
     MemOp(ptrT dest) : dest(dest) {
@@ -56,9 +71,11 @@ class ConstOp : public OpT {
 private:
     const dataT data;
 
-protected:
     dataT _get(Processor&) const override;
     void _write(Processor& proc, dataT val) const override;
+        OpTypes which() const override {
+        return OpTypes::cnst;
+    }
 
 public:
     ConstOp(dataT data) : data(data) {}

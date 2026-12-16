@@ -1,7 +1,13 @@
 #include "Command.hpp"
 #include "Processor.hpp"
+#include <cassert>
 #include <iostream>
 
+
+mov::mov(const OpT& dest, const OpT& src) : dest(dest), src(src) {
+    //just "architectural" limitation: cant move from memory to memory
+    assert(dest.which() != OpTypes::mem or src.which() != OpTypes::mem);
+}
 
 void mov::execute(Processor &proc) const {
     dataT val = proc.get(src);
