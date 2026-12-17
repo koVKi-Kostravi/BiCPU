@@ -109,6 +109,10 @@ private:
         return str_mem;
     }
 
+    int ptr_position() {
+        return position;
+    }
+
 public:
     Processor(ProgramBuilder& built_program);
 

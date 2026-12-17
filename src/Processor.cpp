@@ -7,6 +7,7 @@ void Processor::run() {
         log.observe_command(current_command());
         log.observe_reg(*this);
         log.observe_mem(*this);
+        log.observe_ptr_position(*this);
         current_command().execute(*this);
     }
 }
