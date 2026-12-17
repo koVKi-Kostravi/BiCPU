@@ -32,7 +32,7 @@ std::string mov::to_string() const {
 }
 
 std::string add::to_string() const {
-    return "mov: " + dest.to_string() + " <- " + dest.to_string() + " + " + addend.to_string();
+    return "add: " + dest.to_string() + " <- " + dest.to_string() + " + " + addend.to_string();
 }
 
 std::string hlt::to_string() const {

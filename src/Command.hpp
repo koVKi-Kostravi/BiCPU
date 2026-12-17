@@ -15,7 +15,7 @@ public:
     virtual std::string to_string() const = 0;
 };
 
-//move dest into src
+//move src into dest
 class mov : public Command {
 private:
     const OpT& dest;

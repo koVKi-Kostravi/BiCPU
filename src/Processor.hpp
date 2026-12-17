@@ -5,6 +5,8 @@
 #include <cassert>
 #include <cstddef>
 #include <string>
+#include <vector>
+#include <memory>
 
 #ifndef PROCESSOR_H
 #define PROCESSOR_H
@@ -14,8 +16,8 @@ class ProcessorHook;
 
 class Processor {
 private: 
-    std::array<dataT, reg_size> reg = {};
-    std::array<dataT, mem_size> mem = {};
+    std::array<dataT, reg_size> reg_ = {};
+    std::array<dataT, mem_size> mem_ = {};
 
     ProcessorHook log;
 
@@ -40,12 +42,12 @@ private:
 
     dataT& get_reg(ptrT id) {
         assert(id < reg_size);
-        return reg[id];
+        return reg_[id];
     }
 
     dataT& get_mem(ptrT id) {
         assert(id < mem_size);
-        return mem[id];
+        return mem_[id];
     }  
 
     //used for mov and add data access
@@ -78,7 +80,7 @@ private:
 
         str_reg += "reg[";
 
-        for (const auto& elem : reg) {
+        for (const auto& elem : reg_) {
             str_reg += std::to_string(elem) += " ";
         }
 
@@ -93,7 +95,7 @@ private:
 
         str_mem += "mem[";
 
-        for (const auto& elem : mem) {
+        for (const auto& elem : mem_) {
             str_mem += std::to_string(elem) += " ";
         }
 
