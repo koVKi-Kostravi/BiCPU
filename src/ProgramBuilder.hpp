@@ -22,7 +22,16 @@ private:
         return *created_constants.back();
     }
 
+    void append(ProgramBuilder& other);
+
+    std::size_t get_len() {
+        return sequence.size();
+    }
+
 public:
+    void print();
+
+    //translations into real processor instrucitons
     ProgramBuilder& mov(const OpT& dest, const OpT& src);
     ProgramBuilder& mov(const OpT& dest, dataT data);
 
@@ -35,6 +44,11 @@ public:
     ProgramBuilder& hlt();
 
     ProgramBuilder& cmt(std::string str);
+
+    //these commands expand into multiple processor instructions
+    ProgramBuilder& jmp_not(const OpT& condition, std::ptrdiff_t amount);
+
+    ProgramBuilder& if_else(const OpT& condition, ProgramBuilder& if_true, ProgramBuilder& if_false);
 };
 
 #endif 

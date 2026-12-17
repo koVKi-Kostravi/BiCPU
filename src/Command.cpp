@@ -51,7 +51,7 @@ std::string add::to_string() const {
 }
 
 std::string jmp::to_string() const {
-    return std::string("jmp: ") + (amount > 0 ? "+" : "-")  + std::to_string(amount);
+    return std::string("jmp: ") + (amount > 0 ? "+" : "")  + std::to_string(amount) + " if " + condition.to_string() + "==0";
 }
 
 std::string hlt::to_string() const {

@@ -8,16 +8,14 @@
 int main() {
     ProgramBuilder program;
     program
-        .mov(r0, 2)
-        .mov(r1, 2)
-        .mov(r2, 2)
-        .mov(r3, 2)
-        .cmt("comment")
-        .jmp(0, 2)
-        .add(r0, r1)
-        .add(r2, r3)
-        .add(r0, r2)
+        .mov(r0, 0)
+        .if_else(r0, 
+            ProgramBuilder().cmt("true"), 
+            ProgramBuilder().cmt("false")
+        )
         .hlt();
+
+    program.print();
     
     Processor proc(program);
     proc.run();
