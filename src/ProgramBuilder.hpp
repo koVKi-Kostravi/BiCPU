@@ -39,7 +39,7 @@ public:
     ProgramBuilder& add(const RegOp& dest, dataT data);
 
     ProgramBuilder& jmp(const OpT& condition, std::ptrdiff_t amount);
-    ProgramBuilder& jmp(bool condition, std::ptrdiff_t amount);
+    ProgramBuilder& jmp(std::ptrdiff_t amount);
 
     ProgramBuilder& hlt();
 
@@ -49,6 +49,8 @@ public:
     ProgramBuilder& jmp_not(const OpT& condition, std::ptrdiff_t amount);
 
     ProgramBuilder& if_else(const OpT& condition, ProgramBuilder& if_true, ProgramBuilder& if_false);
+
+    ProgramBuilder& while_not_do(const OpT& condition, ProgramBuilder& action);
 };
 
 #endif 

@@ -62,8 +62,8 @@ ProgramBuilder& ProgramBuilder::jmp(const OpT& condition, std::ptrdiff_t amount)
     return *this;
 }
 
-ProgramBuilder& ProgramBuilder::jmp(bool condition, std::ptrdiff_t amount) {
-    ConstOp& cnst_boolean = create_const(condition);
+ProgramBuilder& ProgramBuilder::jmp(std::ptrdiff_t amount) {
+    ConstOp& cnst_boolean = create_const(0);
     jmp(cnst_boolean, amount);
 
     return *this;
@@ -85,7 +85,7 @@ ProgramBuilder& ProgramBuilder::cmt(std::string str) {
 
 ProgramBuilder& ProgramBuilder::jmp_not(const OpT& condition, std::ptrdiff_t amount) {
     jmp(condition, 2);
-    jmp(0, amount-1);
+    jmp(amount-1);
 
     return *this;
 }
@@ -93,8 +93,17 @@ ProgramBuilder& ProgramBuilder::jmp_not(const OpT& condition, std::ptrdiff_t amo
 ProgramBuilder& ProgramBuilder::if_else(const OpT &condition, ProgramBuilder &if_true, ProgramBuilder &if_false) {
     jmp(condition, if_false.get_len() + 2); 
     append(if_false);
-    jmp(0, if_true.get_len() + 1);
+    jmp(if_true.get_len() + 1);
     append(if_true);
+
+    return *this;
+}
+
+ProgramBuilder& ProgramBuilder::while_not_do(const OpT &condition, ProgramBuilder &action) {
+    std::size_t len = action.get_len();
+    jmp(condition, len + 2);
+    append(action);
+    jmp(-len - 1);
 
     return *this;
 }

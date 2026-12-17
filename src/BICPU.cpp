@@ -8,11 +8,11 @@
 int main() {
     ProgramBuilder program;
     program
-        .mov(r0, 0)
-        .if_else(r0, 
-            ProgramBuilder().cmt("true"), 
-            ProgramBuilder().cmt("false")
-        )
+        .mov(r0, 10)
+        .while_not_do(r0, ProgramBuilder()
+            .add(r0, -1)
+            .add(r1, r0)
+        )      
         .hlt();
 
     program.print();
