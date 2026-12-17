@@ -54,6 +54,7 @@ private:
     friend class mov;
     friend class add;
 
+
     dataT get(const OpT& src) {
         return src._get(*this);
     }
@@ -62,14 +63,17 @@ private:
         dest._write(*this, val);
     }
 
+    friend class jmp;
+    friend class cmt;
+
+    void jump(std::size_t amount) {
+        position += amount;
+    }
+
     friend class hlt;
 
     void halt() {
         exit_code = 1;
-    }
-
-    void jump(std::size_t amount) {
-        position += amount;
     }
 
     //helpers for hook

@@ -12,6 +12,8 @@ int main() {
         .mov(r1, 2)
         .mov(r2, 2)
         .mov(r3, 2)
+        .cmt("comment")
+        .jmp(0, 2)
         .add(r0, r1)
         .add(r2, r3)
         .add(r0, r2)

@@ -1,5 +1,7 @@
 #include "ProgramBuilder.hpp"
 #include "Command.hpp"
+#include <cstddef>
+#include <memory>
 
 
 ProgramBuilder& ProgramBuilder::mov(const OpT& dest, const OpT& src) {
@@ -29,9 +31,28 @@ ProgramBuilder& ProgramBuilder::add(const RegOp& dest, dataT data) {
     return *this;
 }
 
+ProgramBuilder& ProgramBuilder::jmp(const OpT& condition, std::ptrdiff_t amount) {
+    std::unique_ptr<Command> jump = std::make_unique<class jmp>(condition, amount);
+    sequence.push_back(std::move(jump));
+
+    return *this;
+}
+
+ProgramBuilder& ProgramBuilder::jmp(bool condition, std::ptrdiff_t amount) {
+    ConstOp& cnst_boolean = create_const(condition);
+    return jmp(cnst_boolean, amount);
+}
+
 ProgramBuilder& ProgramBuilder::hlt() {
     std::unique_ptr<Command> halt = std::make_unique<class hlt>();
     sequence.push_back(std::move(halt));
+
+    return *this;
+}
+
+ProgramBuilder& ProgramBuilder::cmt(std::string str) {
+    std::unique_ptr<Command> comment = std::make_unique<class cmt>(str);
+    sequence.push_back(std::move(comment));
 
     return *this;
 }

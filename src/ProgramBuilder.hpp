@@ -1,4 +1,5 @@
 #include "Operands.hpp"
+#include <cstddef>
 #include <vector>
 #include <memory>
 
@@ -28,7 +29,12 @@ public:
     ProgramBuilder& add(const RegOp& dest, const RegOp& addend);
     ProgramBuilder& add(const RegOp& dest, dataT data);
 
+    ProgramBuilder& jmp(const OpT& condition, std::ptrdiff_t amount);
+    ProgramBuilder& jmp(bool condition, std::ptrdiff_t amount);
+
     ProgramBuilder& hlt();
+
+    ProgramBuilder& cmt(std::string str);
 };
 
 #endif 
