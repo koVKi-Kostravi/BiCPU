@@ -24,8 +24,10 @@ private:
     std::vector<std::unique_ptr<Command>> sequence;
     std::size_t position = 0;
 
+    std::vector<std::unique_ptr<ConstOp>> created_constants;
+
     bool exit_code = 0;
-    bool if_flag = 0;
+    //bool if_flag = 0;
 
     //helpers:
     bool is_in_bounds() {

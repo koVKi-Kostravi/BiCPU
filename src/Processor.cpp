@@ -14,4 +14,5 @@ void Processor::run() {
 
 Processor::Processor(ProgramBuilder& built_program) {
     sequence = std::move(built_program.sequence);
+    created_constants = std::move(built_program.created_constants);
 } 
